@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="7" fill="#141013" />
+  <!-- cleaver mark: a bold "003" tick + blade -->
+  <path d="M8 9 h11 a5 5 0 0 1 0 10 h-4 l6 5 v-15 z" fill="#c0392b" opacity="0.9"/>
+  <text x="16" y="22" font-family="Arial Black, Arial, sans-serif" font-size="11" font-weight="900"
+        text-anchor="middle" fill="#f2b23e">003</text>
+</svg>
