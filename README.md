@@ -8,11 +8,18 @@ Live: https://djsana.github.io/003-butchery-site/
 
 ## WhatsApp ordering with Twilio
 
-The order button now opens a checkout sheet, builds a readable order from the
-existing cart, and opens WhatsApp with that order addressed to the configured
-Twilio WhatsApp sender. Because the customer sends the first message, Twilio can
-reply inside WhatsApp's 24-hour customer service window without an outbound
-message template.
+The demo supports two customer journeys:
+
+- Connected customers can build a basket on the website and open a complete,
+  prefilled order in WhatsApp.
+- Customers with WhatsApp-only bundles can send `Hi` directly in WhatsApp,
+  browse a numbered product menu, build a basket, and check out without opening
+  the website.
+
+The WhatsApp conversation asks for the product, quantity, customer name and
+collection day before returning an order reference. Temporary baskets are kept
+in Twilio Sync for 24 hours. The session key is a one-way hash rather than the
+customer's phone number.
 
 ### 1. Configure the website
 
@@ -21,32 +28,61 @@ WhatsApp sender in E.164 format:
 
 ```js
 window.O3_WHATSAPP_CONFIG = Object.freeze({
-  number: "+2677XXXXXXX",
+  number: "+13185018101",
   businessName: "003 Butchery",
   currency: "P",
 });
 ```
 
-For development, use Twilio's WhatsApp Sandbox sender, `+14155238886`. Every
-test device must first join the Sandbox using the join phrase shown in Twilio
-Console. Do not use the Sandbox for public customers.
+This demo is configured to use the account's online WhatsApp sender,
+`+13185018101`, so customers do not need to join Twilio's Sandbox. The Sandbox
+remains useful for development but should not be advertised to public customers.
 
-### 2. Deploy the inbound Twilio Function
+### 2. Twilio demo resources
 
-1. In Twilio Console, create a Functions service.
-2. Create `/whatsapp-order` as a **Protected** Function.
-3. Paste in `twilio/functions/whatsapp-order.protected.js` and deploy it.
-4. In the WhatsApp Sandbox settings (testing) or WhatsApp Sender settings
-   (production), set **When a message comes in** to the deployed Function URL
-   and use `POST`.
-5. Send a test order. The Function replies with the order reference and tells
-   the customer that the counter will confirm it.
+The demo account currently has:
+
+- the online WhatsApp sender `+13185018101`, with its inbound webhook set to
+  `POST` to the ordering Function;
+- a dedicated Sync service and `whatsapp-order-sessions` map;
+- a protected Node.js 22 Function deployed at
+  `https://o3-butchery-whatsapp-3045-demo.twil.io/whatsapp-order`.
+
+To deploy the same setup in another Twilio account:
+
+1. Create a Twilio Sync service and a Sync Map with the unique name
+   `whatsapp-order-sessions`.
+2. Copy `twilio/.env.example` to `twilio/.env` and set `SYNC_SERVICE_SID`.
+3. Install the Serverless Toolkit:
+   `twilio plugins:install @twilio-labs/plugin-serverless`.
+4. Deploy with:
+   `twilio serverless:deploy --cwd twilio --env .env --environment demo --runtime node22 --no-assets`.
+5. In **Twilio Console → Messaging → Senders → WhatsApp senders**, edit the
+   sender and set **Webhook URL for incoming messages** to the deployed
+   protected Function URL. Choose `HTTP Post` and save. For Sandbox testing,
+   configure the same URL under **Try it out → Send a WhatsApp message →
+   Sandbox settings** instead.
 
 The public GitHub Pages site contains no Account SID, Auth Token, API key, or
 other Twilio credential. Secrets belong only in Twilio Functions environment
 variables.
 
-### 3. Production readiness
+### 3. Demo script
+
+1. On the demo phone, send `Hi` to `+13185018101`.
+2. Reply `1`, then `2kg`.
+3. Reply `CHECKOUT`, send a customer name, then reply `2` for tomorrow.
+4. Reply `CONFIRM` and check that an `003-...` order reference is returned.
+
+Other useful commands are `MENU`, `BASKET`, `ADD`, and `CANCEL`.
+
+Run the local conversation test with:
+
+```sh
+node twilio/test/whatsapp-order.test.js
+```
+
+### 4. Production readiness
 
 - Register and approve a production WhatsApp sender through Twilio.
 - Give counter staff access to the Twilio inbox/agent workflow used to handle
