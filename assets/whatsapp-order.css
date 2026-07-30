@@ -1,0 +1,245 @@
+._drawer_s2ezq_24 {
+  z-index: var(--z-drawer);
+}
+
+.wa-checkout[hidden] {
+  display: none;
+}
+
+.wa-checkout {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: "Hanken Grotesk", sans-serif;
+}
+
+.wa-checkout__backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(11 8 10 / 82%);
+  backdrop-filter: blur(7px);
+}
+
+.wa-checkout__card {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: min(90vh, 760px);
+  overflow-y: auto;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 3px;
+  background: #f4efe7;
+  color: #181315;
+  box-shadow: 0 28px 80px rgb(0 0 0 / 55%);
+}
+
+.wa-checkout__header {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  padding: 28px 30px 24px;
+  color: #fff8ef;
+  background:
+    linear-gradient(120deg, rgb(31 11 18 / 96%), rgb(98 17 31 / 94%)),
+    #5c1220;
+}
+
+.wa-checkout__kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #efb05f;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.wa-checkout__header h2 {
+  margin: 0;
+  font-family: "Big Shoulders Display", sans-serif;
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.wa-checkout__header p {
+  max-width: 460px;
+  margin: 12px 0 0;
+  color: rgb(255 248 239 / 72%);
+  line-height: 1.45;
+}
+
+.wa-checkout__close {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 50%;
+  color: white;
+  background: transparent;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wa-checkout__form {
+  display: grid;
+  gap: 18px;
+  padding: 26px 30px 30px;
+}
+
+.wa-checkout__summary {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #cfc6ba;
+}
+
+.wa-checkout__summary ul {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.wa-checkout__summary li,
+.wa-checkout__summary > div {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.wa-checkout__summary li span {
+  color: #5f5854;
+}
+
+.wa-checkout__summary > div {
+  padding-top: 12px;
+  border-top: 1px dashed #bdb1a5;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.wa-checkout__summary p {
+  margin: 10px 0 0;
+  color: #762036;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.wa-checkout__field {
+  display: grid;
+  gap: 7px;
+  font-weight: 750;
+}
+
+.wa-checkout__field em {
+  color: #756c66;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.wa-checkout__field input,
+.wa-checkout__field select,
+.wa-checkout__field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #b9afa4;
+  border-radius: 2px;
+  padding: 12px 13px;
+  color: #181315;
+  background: #fffdfa;
+  font: inherit;
+  font-weight: 500;
+}
+
+.wa-checkout__field input:focus,
+.wa-checkout__field select:focus,
+.wa-checkout__field textarea:focus {
+  border-color: #791d33;
+  outline: 3px solid rgb(121 29 51 / 15%);
+}
+
+.wa-checkout__error {
+  display: none;
+  color: #a2102d;
+}
+
+.wa-checkout__field.is-invalid .wa-checkout__error {
+  display: block;
+}
+
+.wa-checkout__field.is-invalid input,
+.wa-checkout__field.is-invalid select {
+  border-color: #a2102d;
+}
+
+.wa-checkout__setup {
+  margin: 0;
+  border: 1px solid #d1a95b;
+  padding: 12px;
+  color: #614814;
+  background: #fff2d7;
+  font-size: 0.9rem;
+}
+
+.wa-checkout__send {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 2px;
+  padding: 13px 18px;
+  color: white;
+  background: #1e7c4a;
+  font: 800 1rem "Hanken Grotesk", sans-serif;
+  cursor: pointer;
+}
+
+.wa-checkout__send:hover {
+  background: #17623b;
+}
+
+.wa-checkout__send:disabled {
+  color: #8b837a;
+  background: #d5cdc3;
+  cursor: not-allowed;
+}
+
+.wa-checkout__fineprint {
+  margin: -8px 0 0;
+  color: #6d655f;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.wa-checkout-open {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .wa-checkout {
+    align-items: end;
+    padding: 0;
+  }
+
+  .wa-checkout__card {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .wa-checkout__header {
+    padding: 24px 20px 21px;
+  }
+
+  .wa-checkout__form {
+    padding: 22px 20px 26px;
+  }
+}
