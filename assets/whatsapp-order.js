@@ -392,6 +392,69 @@ function wireOrderButtons(root = document) {
   });
 }
 
+function createWhatsAppInfo() {
+  if (document.querySelector("#whatsapp-ordering")) return;
+
+  const shop = document.querySelector("#shop");
+  if (!shop) return;
+
+  const section = document.createElement("section");
+  section.id = "whatsapp-ordering";
+  section.className = "wa-info";
+  section.setAttribute("aria-labelledby", "whatsapp-ordering-title");
+  section.innerHTML = `
+    <div class="wa-info__inner">
+      <header class="wa-info__intro">
+        <span class="wa-info__kicker">
+          <span class="wa-info__pulse" aria-hidden="true"></span>
+          WhatsApp ordering · now live
+        </span>
+        <h2 id="whatsapp-ordering-title">Build it here.<br>Confirm it in WhatsApp.</h2>
+        <p>
+          Choose your cuts on the site, then send the whole order to our counter
+          in one WhatsApp message. No screenshots, no retyping, no online payment.
+        </p>
+        <a class="wa-info__cta" href="#shop">
+          Shop cuts & start an order
+          <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <ol class="wa-info__steps" aria-label="How WhatsApp ordering works">
+        <li>
+          <span class="wa-info__number">01</span>
+          <div>
+            <h3>Fill your basket</h3>
+            <p>Pick the cuts and quantities you want from today’s counter.</p>
+          </div>
+        </li>
+        <li>
+          <span class="wa-info__number">02</span>
+          <div>
+            <h3>Send it in WhatsApp</h3>
+            <p>Add your name, collection day and any cutting instructions. We prepare the message for you.</p>
+          </div>
+        </li>
+        <li>
+          <span class="wa-info__number">03</span>
+          <div>
+            <h3>We confirm, you collect</h3>
+            <p>The counter confirms availability, final weight, total and collection time before we cut.</p>
+          </div>
+        </li>
+      </ol>
+
+      <footer class="wa-info__assurances" aria-label="WhatsApp ordering details">
+        <span>Pay at collection</span>
+        <span>Final weight confirmed</span>
+        <span>Cut fresh for you</span>
+      </footer>
+    </div>
+  `;
+
+  shop.insertAdjacentElement("afterend", section);
+}
+
 document.addEventListener(
   "pointerdown",
   handleOrderButton,
@@ -404,8 +467,12 @@ document.addEventListener(
 );
 
 wireOrderButtons();
-new MutationObserver(() => wireOrderButtons()).observe(document.body, {
+new MutationObserver(() => {
+  wireOrderButtons();
+  createWhatsAppInfo();
+}).observe(document.body, {
   childList: true,
   subtree: true,
 });
+createWhatsAppInfo();
 document.documentElement.dataset.whatsappOrdering = "ready";
